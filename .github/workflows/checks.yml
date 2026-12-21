@@ -23,7 +23,8 @@ jobs:
 
   clippy:
     name: Clippy
-    runs-on: ubuntu-latest
+    # The Z3 bundled by z3-sys 0.8.1 can't be configured by CMake 4 (ubuntu-26.04).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +38,8 @@ jobs:
 
   tests:
     name: Unit Tests
-    runs-on: ubuntu-latest
+    # The Z3 bundled by z3-sys 0.8.1 can't be configured by CMake 4 (ubuntu-26.04).
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
